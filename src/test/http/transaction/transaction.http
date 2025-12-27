@@ -1,0 +1,12 @@
+### GET request to example server
+GET https://examples.http-client.intellij.net/get
+    ?generated-in=IntelliJ IDEA
+
+### 거래 조회
+GET http://localhost:8080/api/v1/transaction
+Authorization: Bearer eyJlbmMiOiJBMjU2R0NNIiwiYWxnIjoiZGlyIn0..3wjN2ig7DHvTgfFH.XjtHCjgcBxzsvrUWfkygtPgOeg6vj_fjmXO3mk_aL1IDnTLm1hQnczra6f1yEvpATbW6-YAzrVekWSlwa8DLUnOVaGoL_9gynJ49Hc-cINmE-7RRXIelKpui.RHK2BeeexjYMJPUQM8bAHQ
+Content-Type: application/json
+
+{
+  "userId": 1
+}
