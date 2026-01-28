@@ -1,12 +1,12 @@
 package com.bank.multicurrencybanking.transaction.controller;
 
-import com.bank.multicurrencybanking.security.service.CustomUserDetails;
-import com.bank.multicurrencybanking.transaction.dto.response.TransactionListResponse;
+import com.bank.multicurrencybanking.transaction.dto.request.TransferRequest;
+import com.bank.multicurrencybanking.transaction.dto.response.TransferResponse;
 import com.bank.multicurrencybanking.transaction.service.TransactionService;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
-import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -18,9 +18,8 @@ public class TransactionController {
 
     private final TransactionService transactionService;
 
-    @GetMapping
-    public TransactionListResponse get(@AuthenticationPrincipal CustomUserDetails customUserDetails) {
-        return transactionService.get(customUserDetails.getUserId());
-
+    @PostMapping("/transfer")
+    public TransferResponse transfer (@RequestBody TransferRequest transferRequest) {
+        return transactionService.transfer(transferRequest);
     }
 }
