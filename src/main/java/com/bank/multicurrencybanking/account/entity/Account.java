@@ -1,38 +1,51 @@
 package com.bank.multicurrencybanking.account.entity;
 
-import com.bank.multicurrencybanking.user.entity.User;
 import jakarta.persistence.*;
 import lombok.*;
 
 
 @Getter
 @Entity
-@Table(name = "accounts")
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
+@Table(name = "accounts", indexes = {
+        @Index(name = "idx_account_user_id", columnList = "user_id", unique = true),
+        @Index(name = "idx_account_number", columnList = "account_number", unique = true)
+})
+@NoArgsConstructor
 @AllArgsConstructor
 public class Account {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name="account_id")
     private Long id;
-    @ManyToOne @JoinColumn(name="user_id")
-    private User user;
-    @Column(name="currency_code")
-    private String currencyCode;
-    private int balance;
+
+    @Column(name="user_id", unique=true)
+    private Long userId;
+
+    @Column(name="account_number", unique = true, nullable = false)
+    private String accountNumber;
+
+    private Long balance;
 
     @Builder
-    public Account(User user, String currencyCode, int balance) {
-        this.user = user;
-        this.currencyCode = currencyCode;
-        this.balance = balance;
+    public Account(Long userId, String accountNumber) {
+        this.userId = userId;
+        this.accountNumber = accountNumber;
+        this.balance = 1000000L;
     }
 
-    public int withdraw(int operandBalance) {
-        this.balance = this.getBalance() - operandBalance;
-        return this.balance;
+    public void send(Long amount) {
+        this.balance = this.balance - amount;
     }
-    public int deposit(int operandBalance) {
-        this.balance = this.getBalance() + operandBalance;
-        return this.balance;
+
+    public void receive(Long amount) {
+        this.balance = this.balance + amount;
     }
+
+//    public int withdraw(int operandBalance) {
+//        this.balance = this.getBalance() - operandBalance;
+//        return this.balance;
+//    }
+//    public int deposit(int operandBalance) {
+//        this.balance = this.getBalance() + operandBalance;
+//        return this.balance;
+//    }
 }
