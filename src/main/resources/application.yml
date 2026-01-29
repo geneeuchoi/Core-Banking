@@ -2,6 +2,8 @@ server:
   port: 8081
 
 spring:
+  application:
+    name: core-banking
   datasource:
       url: jdbc:mysql://localhost:3307/core_db
       username: root
@@ -24,6 +26,27 @@ spring:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
 
+management:
+  tracing:
+    enabled: true
+    sampling:
+      probability: 1.0
+    propagation:
+      type: B3
+  zipkin:
+    tracing:
+      endpoint: http://localhost:9411/api/v2/spans
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus,httpexchanges
+
 logging:
+  pattern:
+    console: '%d{yyyy-MM-dd HH:mm:ss.SSS} %5p [${spring.application.name:},%X{traceId:-},%X{spanId:-}] --- [%15.15t] %-40.40logger{39} : %m%n'
   level:
-    org.hibernate.SQL: DEBUG
+    root: INFO
+    com.bank.multicurrencybanking: DEBUG
+    io.micrometer.tracing: DEBUG
+    io.zipkin.reporter2: DEBUG
+    brave: DEBUG
